@@ -359,19 +359,14 @@ static void print_protocol_line(const char *line)
     }
 
     if (count >= 7 && strcmp(fields[0], "ACTIVE") == 0)
-    {
-        printf("| Item %-5s | %-20.20s | %-12s | Highest: Rs.%-12s | Bids: %-4s |\n",
-               fields[1], fields[2], fields[3], fields[5], fields[6]);
-        return;
-    }
+{
+    return;
+}
 
-    if (count >= 3 && strcmp(fields[0], "REMAINING") == 0)
-    {
-        long long remaining = strtoll(fields[2], NULL, 10);
-        printf("  Item %s remaining: %02lld:%02lld:%02lld\n",
-               fields[1], remaining / 3600, (remaining / 60) % 60, remaining % 60);
-        return;
-    }
+if (count >= 3 && strcmp(fields[0], "REMAINING") == 0)
+{
+    return;
+}
 
     puts(line);
 }
